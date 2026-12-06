@@ -1,3 +1,20 @@
+class Quiz:
+    """Represents a single multiple-choice quiz question."""
+
+    def __init__(self, question: str, choices: list[str], answer: str):
+        self.question = question
+        self.choices = choices
+        self.answer = answer
+
+    def display(self, number: int | None = None) -> None:
+        prefix = f"Q{number}. " if number is not None else ""
+        print(f"\n{prefix}{self.question}")
+        for idx, choice in enumerate(self.choices, start=1):
+            print(f"  {idx}. {choice}")
+
+    def check_answer(self, user_choice: int) -> bool:
+        return user_choice == self.answer
+
 def get_valid_int(prompt: str, min_val: int, max_val: int) -> int:
     while True:
         raw = input(prompt).strip()
