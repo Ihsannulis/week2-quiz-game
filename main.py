@@ -61,6 +61,12 @@ def get_valid_int(prompt: str, min_val: int, max_val: int) -> int:
             continue
         return value
 
+def get_non_empty_text(prompt: str) -> str:
+    while True:
+        text = input(prompt).strip()
+        if text:
+            return text
+        print("Input cannot be empty. Please try again.")
 
 def show_menu() -> None:
     print("\n========================================")
@@ -98,6 +104,18 @@ def play_quiz(quiz_list: list[Quiz]) -> None:
     print("========================================")
     return score
 
+def add_quiz(quizzes: list[Quiz]) -> None:
+    print("\n--- Add a New Quiz ---")
+    question = get_non_empty_text("Enter the question: ")
+    choices = []
+    for i in range(1, 5):
+        choice = get_non_empty_text(f"Enter choice {i}: ")
+        choices.append(choice)
+    answer = get_valid_int("Enter the correct answer number (1-4): ", 1, 4)
+
+    quizzes.append(Quiz(question, choices, answer))
+    print("Quiz added successfully!")
+
 def main() -> None:
     quiz_list = get_default_quizzes()
 
@@ -109,7 +127,7 @@ def main() -> None:
             if choice == 1:
                 play_quiz(quiz_list)
             elif choice == 2:
-                print("\n[Add Quiz] Feature coming soon...")
+                add_quiz(quiz_list)
             elif choice == 3:
                 print("\n[Quiz List] Feature coming soon...")
             elif choice == 4:
