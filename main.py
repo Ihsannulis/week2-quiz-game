@@ -116,6 +116,16 @@ def add_quiz(quizzes: list[Quiz]) -> None:
     quizzes.append(Quiz(question, choices, answer))
     print("Quiz added successfully!")
 
+def list_quizzes(quizzes: list[Quiz]) -> None:
+    if not quizzes:
+        print("\nNo quizzes available.")
+        return
+
+    print("\n--- Quiz List ---")
+    for idx, quiz in enumerate(quizzes, start=1):
+        quiz.display(number=idx)
+        print(f"  -> Answer: {quiz.answer}. {quiz.choices[quiz.answer - 1]}")
+
 def main() -> None:
     quiz_list = get_default_quizzes()
 
@@ -129,7 +139,7 @@ def main() -> None:
             elif choice == 2:
                 add_quiz(quiz_list)
             elif choice == 3:
-                print("\n[Quiz List] Feature coming soon...")
+                list_quizzes(quiz_list)
             elif choice == 4:
                 print("\n[Check Score] Feature coming soon...")
             elif choice == 5:
