@@ -59,7 +59,17 @@
         "London"
       ],
       "answer": 1
+    },
+    {
+      "question": "Who originally created the Linux operating system kernel in 1991?",
+      "choices": [
+        "Steve Jobs",
+        "Linus Torvalds",
+        "Bill Gates",
+        "Ihsan Nurkholis"
+      ],
+      "answer": 2
     }
   ],
-  "best_score": 1
+  "best_score": 7
 }
