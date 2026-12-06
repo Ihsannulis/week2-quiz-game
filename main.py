@@ -73,15 +73,41 @@ def show_menu() -> None:
     print(" 5. Exit")
     print("========================================")
 
+def play_quiz(quiz_list: list[Quiz]) -> None:
+    if not quiz_list:
+        print("\nNo quizzes available. Please add quizzes first.")
+        return None
+
+    score = 0
+    total = len(quiz_list)
+    print(f"\n--- Starting Quiz ({total} Questions) ---")
+
+    for idx, quiz in enumerate(quiz_list, start=1):
+        quiz.display(number=idx)
+        user_choice = get_valid_int("Your answer (1-4): ", 1, 4)
+
+        if quiz.check_answer(user_choice):
+            print("Correct!")
+            score += 1
+        else:
+            correct_answer = quiz.choices[quiz.answer - 1]
+            print(f"Wrong! The correct answer is: {correct_answer}")
+
+    print("\n========================================")
+    print(f" Quiz Finished! Score: {score} / {total}")
+    print("========================================")
+    return score
 
 def main() -> None:
+    quiz_list = get_default_quizzes()
+
     try:
         while True:
             show_menu()
             choice = get_valid_int("Choose (1-5): ", 1, 5)
 
             if choice == 1:
-                print("\n[Play Quiz] Feature coming soon...")
+                play_quiz(quiz_list)
             elif choice == 2:
                 print("\n[Add Quiz] Feature coming soon...")
             elif choice == 3:
