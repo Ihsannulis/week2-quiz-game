@@ -15,6 +15,35 @@ class Quiz:
     def check_answer(self, user_choice: int) -> bool:
         return user_choice == self.answer
 
+def get_default_quizzes() -> list[Quiz]:
+    return [
+        Quiz(
+            question="What is the capital of France?",
+            choices=["Berlin", "Madrid", "Paris", "Rome"],
+            answer=3,
+        ),
+        Quiz(
+            question="Which planet is known as the Red Planet?",
+            choices=["Earth", "Mars", "Jupiter", "Saturn"],
+            answer=2,
+        ),
+        Quiz(
+            question="What is the largest ocean on Earth?",
+            choices=["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+            answer=4,
+        ),
+        Quiz(
+            question="Who created the Python programming language?",
+            choices=["Guido van Rossum", "Linus Torvalds", "James Gosling", "Bjarne Stroustrup"],
+            answer=1,
+        ),
+        Quiz(
+            question="Which Git command creates a new local repository?",
+            choices=["git start", "git clone", "git init", "git push"],
+            answer=3,
+        ),
+    ]
+
 def get_valid_int(prompt: str, min_val: int, max_val: int) -> int:
     while True:
         raw = input(prompt).strip()
