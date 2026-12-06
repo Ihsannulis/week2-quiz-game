@@ -126,8 +126,16 @@ def list_quizzes(quizzes: list[Quiz]) -> None:
         quiz.display(number=idx)
         print(f"  -> Answer: {quiz.answer}. {quiz.choices[quiz.answer - 1]}")
 
+def check_score(best_score: int | None) -> None:
+    print("\n--- Best Score ---")
+    if best_score is None:
+        print("No quiz has been played yet.")
+    else:
+        print(f"Your current best score is: {best_score}")
+
 def main() -> None:
     quiz_list = get_default_quizzes()
+    best_score: int | None = None
 
     try:
         while True:
@@ -135,13 +143,16 @@ def main() -> None:
             choice = get_valid_int("Choose (1-5): ", 1, 5)
 
             if choice == 1:
-                play_quiz(quiz_list)
+                score = play_quiz(quiz_list)
+                if score is not None and (best_score is None or score > best_score):
+                    best_score = score
+                    print(f"New best score: {best_score}")
             elif choice == 2:
                 add_quiz(quiz_list)
             elif choice == 3:
                 list_quizzes(quiz_list)
             elif choice == 4:
-                print("\n[Check Score] Feature coming soon...")
+                check_score(best_score)
             elif choice == 5:
                 print("Goodbye!")
                 break
