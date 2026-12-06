@@ -1,5 +1,6 @@
 import json
 import os
+import random
 
 STATE_FILE = "state.json"
 
@@ -146,13 +147,14 @@ class QuizGame:
 
     def show_menu(self) -> None:
         print("\n========================================")
-        print(" My Quiz Game")
+        print(" My Quiz Game By Ihsan")
         print("========================================")
         print(" 1. Play Quiz")
         print(" 2. Add Quiz")
         print(" 3. Quiz List")
         print(" 4. Check Score")
-        print(" 5. Exit")
+        print(" 5. Delete Quiz")
+        print(" 6. Exit")
         print("========================================")
 
     def play_quiz(self) -> None:
@@ -160,21 +162,28 @@ class QuizGame:
             print("\nNo quizzes available. Please add quizzes first.")
             return None
 
+        max_q = len(self.quizzes)
+        num_questions = self.get_valid_int(
+            f"\nHow many questions do you want to play (1-{max_q})? ", 1, max_q
+        )
+
+        selected_quizzes = self.quizzes.copy()
+        random.shuffle(selected_quizzes)
+        selected_quizzes = selected_quizzes[:num_questions]
+
         score = 0
         total = len(self.quizzes)
         print(f"\n--- Starting Quiz ({total} Questions) ---")
 
-        for idx, quiz in enumerate(self.quizzes, start=1):
+        for idx, quiz in enumerate(selected_quizzes, start=1):
             quiz.display(number=idx)
-            user_choice = self.get_valid_int("Your answer (1-4): ", 1, 4)
-
-            if quiz.check_answer(user_choice):
+            user_ans = self.get_valid_int("Your answer (1-4): ", 1, 4)
+            if quiz.check_answer(user_ans):
                 print("Correct!")
                 score += 1
             else:
-                correct_answer = quiz.choices[quiz.answer - 1]
-                print(f"Wrong! The correct answer is: {correct_answer}")
-
+                print(f"Wrong! The correct answer was {quiz.answer}. {quiz.choices[quiz.answer - 1]}")
+                
         print("\n========================================")
         print(f" Quiz Finished! Score: {score} / {total}")
         print("========================================")
@@ -213,11 +222,24 @@ class QuizGame:
         else:
             print(f"Your current best score is: {self.best_score}")
 
+    def delete_quiz(self) -> None:
+        if not self.quizzes:
+            print("\nNo quizzes available to delete.")
+            return
+
+        self.list_quizzes()
+        choice = self.get_valid_int(
+            f"\nEnter quiz number to delete (1-{len(self.quizzes)}): ", 1, len(self.quizzes)
+        )
+        removed = self.quizzes.pop(choice - 1)
+        self.save_state()
+        print(f"Deleted quiz: '{removed.question}'")
+
     def run_game(self) -> None:
         try:
             while True:
                 self.show_menu()
-                choice = self.get_valid_int("Choose (1-5): ", 1, 5)
+                choice = self.get_valid_int("Choose (1-6): ", 1, 6)
 
                 if choice == 1:
                     self.play_quiz()
@@ -228,6 +250,8 @@ class QuizGame:
                 elif choice == 4:
                     self.check_score()
                 elif choice == 5:
+                    self.delete_quiz()
+                elif choice == 6:
                     print("Goodbye!")
                     break
         except (KeyboardInterrupt, EOFError):

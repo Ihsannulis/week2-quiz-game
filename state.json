@@ -21,16 +21,6 @@
       "answer": 2
     },
     {
-      "question": "What is the largest ocean on Earth?",
-      "choices": [
-        "Atlantic Ocean",
-        "Indian Ocean",
-        "Arctic Ocean",
-        "Pacific Ocean"
-      ],
-      "answer": 4
-    },
-    {
       "question": "Who created the Python programming language?",
       "choices": [
         "Guido van Rossum",
@@ -71,5 +61,5 @@
       "answer": 1
     }
   ],
-  "best_score": 6
+  "best_score": 1
 }
