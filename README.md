@@ -52,3 +52,5 @@ week2-quiz-game/
   "best_score": 5
 }
 ```
+
+Tested repository clone and pull workflow
