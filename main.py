@@ -1,3 +1,8 @@
+import json
+import os
+
+STATE_FILE = "state.json"
+
 class Quiz:
     """Represents a single multiple-choice quiz question."""
 
@@ -15,12 +20,38 @@ class Quiz:
     def check_answer(self, user_choice: int) -> bool:
         return user_choice == self.answer
 
+    def to_dict(self) -> dict:
+        return {
+            "question": self.question,
+            "choices": self.choices,
+            "answer": self.answer,
+        }
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> "Quiz":
+        if (
+            not isinstance(data, dict)
+            or not isinstance(data.get("question"), str)
+            or not isinstance(data.get("choices"), list)
+            or len(data["choices"]) != 4
+            or not isinstance(data.get("answer"), int)
+            or not (1 <= data["answer"] <= 4)
+        ):
+            raise ValueError("Invalid quiz structure in JSON.")
+        return cls(
+            question=data["question"],
+            choices=[str(c) for c in data["choices"]],
+            answer=data["answer"],
+        )
+
 class QuizGame:
     """Manages the quiz game, including quizzes and scores."""
 
-    def __init__(self):
-        self.quizzes: list[Quiz] = self.get_default_quizzes()
+    def __init__(self, filepath: str = STATE_FILE):
+        self.filepath = filepath
+        self.quizzes: list[Quiz] = []
         self.best_score: int | None = None
+        self.load_state()
 
     def get_default_quizzes(self) -> list[Quiz]:
         return [
@@ -50,6 +81,44 @@ class QuizGame:
                 answer=3,
             ),
       ]
+
+    def load_state(self) -> None:
+        if not os.path.exists(self.filepath):
+            self.quizzes = self.get_default_quizzes()
+            self.best_score = None
+            self.save_state()
+            return
+
+        try:
+            with open(self.filepath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+
+            if not isinstance(data, dict) or "quizzes" not in data or "best_score" not in data:
+                raise ValueError("Missing required keys in state.json.")
+
+            loaded_quizzes = [Quiz.from_dict(item) for item in data["quizzes"]]
+            best_score = data["best_score"]
+            if best_score is not None and not isinstance(best_score, int):
+                raise ValueError("Invalid best_score type.")
+
+            self.quizzes = loaded_quizzes
+            self.best_score = best_score
+        except (json.JSONDecodeError, ValueError, OSError):
+            print("\n[Warning] state.json is corrupted or unreadable. Restoring default quizzes...")
+            self.quizzes = self.get_default_quizzes()
+            self.best_score = None
+            self.save_state()
+
+    def save_state(self) -> None:
+        data = {
+            "quizzes": [quiz.to_dict() for quiz in self.quizzes],
+            "best_score": self.best_score,
+        }
+        try:
+            with open(self.filepath, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+        except OSError as err:
+            print(f"\n[Error] Failed to save data to {self.filepath}: {err}")
 
     def get_valid_int(self, prompt: str, min_val: int, max_val: int) -> int:
         while True:
@@ -111,6 +180,7 @@ class QuizGame:
         print("========================================")
         if self.best_score is None or score > self.best_score:
             self.best_score = score
+            self.save_state()
         return score
 
     def add_quiz(self) -> None:
@@ -123,6 +193,7 @@ class QuizGame:
         answer = self.get_valid_int("Enter the correct answer number (1-4): ", 1, 4)
 
         self.quizzes.append(Quiz(question, choices, answer))
+        self.save_state()
         print("Quiz added successfully!")
 
     def list_quizzes(self) -> None:

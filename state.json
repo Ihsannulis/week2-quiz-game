@@ -1,0 +1,75 @@
+{
+  "quizzes": [
+    {
+      "question": "What is the capital of France?",
+      "choices": [
+        "Berlin",
+        "Madrid",
+        "Paris",
+        "Rome"
+      ],
+      "answer": 3
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "choices": [
+        "Earth",
+        "Mars",
+        "Jupiter",
+        "Saturn"
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What is the largest ocean on Earth?",
+      "choices": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Pacific Ocean"
+      ],
+      "answer": 4
+    },
+    {
+      "question": "Who created the Python programming language?",
+      "choices": [
+        "Guido van Rossum",
+        "Linus Torvalds",
+        "James Gosling",
+        "Bjarne Stroustrup"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "Which Git command creates a new local repository?",
+      "choices": [
+        "git start",
+        "git clone",
+        "git init",
+        "git push"
+      ],
+      "answer": 3
+    },
+    {
+      "question": "Siapa yang buat game quiz ini ?",
+      "choices": [
+        "Ihsan",
+        "Mardu",
+        "Nordik",
+        "Momon"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "Ihsan Berasal dari mana ?",
+      "choices": [
+        "Majalengka",
+        "Seoul",
+        "Paris",
+        "London"
+      ],
+      "answer": 1
+    }
+  ],
+  "best_score": 6
+}
