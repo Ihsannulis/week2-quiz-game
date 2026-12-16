@@ -20,8 +20,7 @@ A terminal-based multiple-choice quiz game built with Python 3.10+ using Object-
 3. **Quiz List:** View all saved questions along with their choices and correct answers.
 4. **Check Score:** View your highest recorded score across sessions.
 5. **Persistent Storage & Error Handling:** Automatically saves progress to `state.json` (UTF-8), validates numeric/text inputs, handles `Ctrl+C` safely, and restores default quizzes if `state.json` is missing or corrupted.
-6. **Delete Quiz** Remove specific saved questions from the quiz list directly via the terminal.
-7.  
+6. **Delete Quiz** Remove specific saved questions from the quiz list directly via the terminal. 
 
 ## 5. File Structure
 ```text
